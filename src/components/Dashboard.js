@@ -11,7 +11,7 @@ const Dashboard = () => {
 
   useEffect(() => {
     // Fetch debts from the API (ensure authentication)
-    fetch('http://localhost:5000/api/debts', {
+    fetch('https://dead-man-api.onrender.com/api/debts', {
       headers: {
         'Authorization': `Bearer ${localStorage.getItem('token')}`,
       }
@@ -33,11 +33,9 @@ const Dashboard = () => {
   }, []);
 
   // Handle logout
-  const handleLogout = () => {
-    // Remove the token from localStorage
-    localStorage.removeItem('token');
+  const handleCreateDebt = () => {
     // Redirect to the login page
-    navigate('/login');
+    navigate('/create-debt');
   };
 
   return (
@@ -48,9 +46,9 @@ const Dashboard = () => {
 
         {/* Logout button */}
         <button 
-          onClick={handleLogout} 
-          className="px-6 py-2 bg-red-500 text-white rounded-lg mt-4 mb-4">
-          تسجيل الخروج
+          onClick={handleCreateDebt} 
+          className="px-6 py-2 bg-blue-500 text-white rounded-lg mt-4 mb-4">
+         اضافة ديون
         </button>
 
         {/* Loading and Error Handling */}

@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+
 
 const Register = () => {
   const [formData, setFormData] = useState({
@@ -7,6 +9,7 @@ const Register = () => {
     password: '',
   });
 
+  const navigate = useNavigate();
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
@@ -19,7 +22,7 @@ const Register = () => {
     const registerData = { name, email, password };
 
     try {
-      const response = await fetch('http://localhost:5000/api/auth/register', {
+      const response = await fetch('https://dead-man-api.onrender.com/api/auth/register', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -32,6 +35,7 @@ const Register = () => {
       if (response.ok) {
         alert('Registration Successful');
         // Redirect to login or dashboard
+        navigate('/login');
       } else {
         alert('Registration Failed: ' + data.message);
       }
